@@ -1,0 +1,3 @@
+Para la realización de este ejercicio en 3D, inicialmente se descargó un modelo tridimensional desde una plataforma en línea. Posteriormente, el modelo fue animado utilizando la herramienta Mixamo.
+
+Para la creación del audio del personaje La Vaca Lola, se empleó Applio, con el fin de generar la voz a partir del timbre de un cantante. Finalmente, todos los elementos (modelo, animación y audio) fueron integrados en Blender, desde donde se exportó el proyecto a un entorno web para su visualización del resultado final.

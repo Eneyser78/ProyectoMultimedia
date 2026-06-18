@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Multimedia - Resultados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .resultado {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 960px;
+            margin: 0 auto 50px;
+            padding: 40px;
+            transition: box-shadow 0.3s;
+        }
+
+        .resultado:hover {
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .resultado h2 {
+            font-size: 1.6rem;
+            color: #16213e;
+            border-left: 5px solid #0f3460;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        .explicacion {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 1rem;
+            color: #444;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .imagenes {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .imagen-item {
+            text-align: center;
+        }
+
+        .imagen-item .paso {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #0f3460;
+            margin-bottom: 12px;
+        }
+
+        .imagen-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+            border: 1px solid #e0e0e0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+            .resultado {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Proyecto Multimedia - Resultados</h1>
+    <p style="text-align:center;font-size:1.1rem;color:#555;margin-top:-35px;margin-bottom:50px;">Univ. Ricardo Einer Mendoza Mamani</p>
+
+    <div class="resultado">
+        <h2>Resultado 1</h2>
+        <div class="explicacion">La función ClasificarPixel recibe los componentes R, G y B de un píxel (valores de 0 a 255) y clasifica ese píxel en una de las 5 categorías predefinidas usando el criterio de Distancia Mínima de Manhattan. Internamente, esta función itera sobre los 5 centroides RGB (arrays de 3 enteros cada uno), y para cada centroide calcula la distancia Manhattan como |R_pixel - R_centroide| + |G_pixel - G_centroide| + |B_pixel - B_centroide|. La distancia Manhattan mide la diferencia absoluta acumulada entre canales, a diferencia de la distancia euclidiana que eleva al cuadrado. Se selecciona el centroide con la menor distancia total. Cada centroide representa un color típico de una superficie: césped (70,140,50), tierra (150,100,55), cemento (190,190,190), asfalto (60,60,60) o agua (40,110,170). El método Clasificar recorre la imagen completa píxel por píxel, llama a ClasificarPixel para cada uno, y pinta el píxel resultante con el color representativo de la clase asignada (verde bosque, marrón, gris claro, gris oscuro o azul medio).</div>
+        <div class="imagenes">
+            <div class="imagen-item">
+                <img src="resultado1/resultadotexturas.png" alt="Resultado 1">
+            </div>
+        </div>
+    </div>
+
+    <div class="resultado">
+        <h2>Resultado 2</h2>
+        <div class="explicacion">Cada píxel de la imagen se reemplaza por un promedio de sí mismo y sus 8 vecinos (una ventana de 3×3). Esto hace que los colores cambien de forma más gradual, eliminando ruido y detalles bruscos.
+Promedio Simple:
+1  1  1
+1  1  1
+1  1  1
+Todos pesan igual. Se divide entre 9. Suaviza más fuerte pero pierde más detalles.
+El filtro se aplica 3 veces seguidas. Cada pasada toma como entrada el resultado de la pasada anterior. Con una sola pasada el efecto es sutil; con 3 el suavizado se vuelve muy notorio. Por ejemplo, un píxel blanco (255) rodeado de negro (0):
+- Pasada 1: (255×4 + 0×2×4 + 0×1×4) / 16 ≈ 64 (gris oscuro)
+- Pasada 2: sobre ese gris 64 → se acerca a ~16
+- Pasada 3: tiende a ~4 (casi negro)
+Cada iteración diluye más el ruido hasta hacerlo casi imperceptible.</div>
+        <div class="imagenes">
+            <div class="imagen-item">
+                <img src="resultado2/filtroSuavizante.png" alt="Resultado 2">
+            </div>
+        </div>
+    </div>
+
+    <div class="resultado">
+        <h2>Resultado 3</h2>
+        <div class="explicacion">Para la realización de este ejercicio en 3D, inicialmente se descargó un modelo tridimensional desde una plataforma en línea. Posteriormente, el modelo fue animado utilizando la herramienta Mixamo.
+
+Para la creación del audio del personaje La Vaca Lola, se empleó Applio, con el fin de generar la voz a partir del timbre de un cantante. Finalmente, todos los elementos (modelo, animación y audio) fueron integrados en Blender, desde donde se exportó el proyecto a un entorno web para su visualización del resultado final.</div>
+        <div class="imagenes">
+            <div class="imagen-item">
+                <span class="paso">Paso 1</span>
+                <img src="resultado3/1.png" alt="Paso 1">
+            </div>
+            <div class="imagen-item">
+                <span class="paso">Paso 2</span>
+                <img src="resultado3/2.png" alt="Paso 2">
+            </div>
+            <div class="imagen-item">
+                <span class="paso">Paso 3</span>
+                <img src="resultado3/3.png" alt="Paso 3">
+            </div>
+            <div class="imagen-item">
+                <span class="paso">Paso 4</span>
+                <img src="resultado3/4.png" alt="Paso 4">
+            </div>
+            <div class="imagen-item">
+                <span class="paso">Paso 5</span>
+                <br>
+                <img src="resultado3/5.png" alt="Paso 5">
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">Proyecto Multimedia</div>
+</body>
+</html>

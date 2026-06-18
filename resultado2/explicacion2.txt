@@ -1,0 +1,11 @@
+Cada píxel de la imagen se reemplaza por un promedio de sí mismo y sus 8 vecinos (una ventana de 3×3). Esto hace que los colores cambien de forma más gradual, eliminando ruido y detalles bruscos.
+Promedio Simple:
+1  1  1
+1  1  1
+1  1  1
+Todos pesan igual. Se divide entre 9. Suaviza más fuerte pero pierde más detalles.
+El filtro se aplica 3 veces seguidas. Cada pasada toma como entrada el resultado de la pasada anterior. Con una sola pasada el efecto es sutil; con 3 el suavizado se vuelve muy notorio. Por ejemplo, un píxel blanco (255) rodeado de negro (0):
+- Pasada 1: (255×4 + 0×2×4 + 0×1×4) / 16 ≈ 64 (gris oscuro)
+- Pasada 2: sobre ese gris 64 → se acerca a ~16
+- Pasada 3: tiende a ~4 (casi negro)
+Cada iteración diluye más el ruido hasta hacerlo casi imperceptible.
